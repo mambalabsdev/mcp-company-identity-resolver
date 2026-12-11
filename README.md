@@ -6,6 +6,8 @@
 
 An MCP server that exposes the Mamba Labs Company Identity Resolver as a single tool. Install one package and give your MCP client a way to turn any combination of company name, domain, or LinkedIn URL into one canonical company identity tuple with confidence scores, wrapping the Mamba Labs actor on Apify and returning Clay-ready flat JSON.
 
+![Company Identity Resolver output sample](docs/screenshots/company-identity-resolver.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
