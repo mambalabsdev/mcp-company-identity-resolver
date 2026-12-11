@@ -252,9 +252,13 @@ server.registerTool(
         .boolean()
         .optional()
         .describe("Force a fresh resolution and ignore the 7 day result cache."),
+      include_firmographics: z
+        .boolean()
+        .optional()
+        .describe("Also return industry_guess, hq_country, and founded_year as the company's own homepage declares them in schema.org data, with firmographic_source. No extra charge. Default: false."),
     },
   },
-  async ({ company_name, domain, linkedin_url, company_names, domains, batchSize, skipCache, max_charge_usd }) => {
+  async ({ company_name, domain, linkedin_url, company_names, domains, batchSize, skipCache, include_firmographics, max_charge_usd }) => {
     if (
       (company_name === undefined || company_name === "") &&
       (domain === undefined || domain === "") &&
@@ -279,6 +283,7 @@ server.registerTool(
         domains,
         batchSize,
         skipCache: boolToString(skipCache),
+        include_firmographics: boolToString(include_firmographics),
       }),
     );
   },

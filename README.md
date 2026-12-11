@@ -71,10 +71,11 @@ Get your token at https://console.apify.com/account/integrations, paste it in, a
 - `domains` (array of strings): a list of bare domains resolved in one run, one row per domain.
 - `batchSize` (integer): how many companies from the lists are resolved at once.
 - `skipCache` (boolean): force a fresh resolution and ignore the 7 day result cache.
+- `include_firmographics` (boolean): also return `industry_guess`, `hq_country`, and `founded_year` as the company's own homepage declares them, with `firmographic_source`. No extra charge.
 
 Provide at least one of `company_name`, `domain`, `linkedin_url`, `company_names`, or `domains`.
 
-The output is one flat row: the echoed inputs, the canonical `name`, `domain`, and `linkedin_url`, the overall `confidence_score`, the `match_method` (`exact_domain`, `search_resolved`, `linkedin_pattern`, `jsonld`, `conflict`, or `unresolved`), the per-field `domain_confidence`, `linkedin_confidence`, and `name_confidence`, a `resolved` boolean, and the run fields `degraded`, `degradation_reason`, and `run_date`. A list input returns one such row per company.
+The output is one flat row: the echoed inputs, the canonical `name`, `domain`, and `linkedin_url`, the overall `confidence_score`, the `match_method` (`exact_domain`, `search_resolved`, `linkedin_pattern`, `jsonld`, `conflict`, or `unresolved`), the per-field `domain_confidence`, `linkedin_confidence`, and `name_confidence`, a `resolved` boolean, the run fields `degraded`, `degradation_reason`, and `run_date`, and four firmographic fields (`industry_guess`, `hq_country`, `founded_year`, `firmographic_source`) that are filled only when `include_firmographics` is on. A list input returns one such row per company.
 
 The tool starts the actor run and polls it to a finished status, so a long batch is not cut off at 300 seconds. A run that does not succeed comes back as an error with its run ID and status.
 
@@ -85,7 +86,7 @@ Company Identity Resolver is pay per event on Apify.
 | Event | Price | Fires when |
 | --- | ---: | --- |
 | `apify-actor-start` | $0.00005 | Once per run, on start, one event per GB of memory (minimum one). Apify's start event. |
-| `apify-default-dataset-item` | $0.007 (FREE tier), down to $0.00595 on GOLD and above | Once per row written to the dataset. |
+| `result` | $0.007 (FREE tier), down to $0.00595 on GOLD and above | Once per result row. A run summary row or a blocked lookup row is not charged. |
 | `max_charge_usd` | number | Optional cost cap in USD for this run. The actor stops before an item that could take its charges past this amount. |
 
 ## Full actor documentation
